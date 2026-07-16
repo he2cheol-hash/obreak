@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O-Break — 우리의 쉬는시간</title>
+<meta property="og:title" content="O-Break — 우리의 쉬는시간" />
+<meta property="og:description" content="여러 미니게임을 한 곳에서. 지금 바로 플레이!" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #15162B;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #1F2140;
+    border: 1px solid #34376A;
+    border-radius: 24px;
+    padding: 40px 28px 32px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  }
+  .logo {
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 18px rgba(198, 244, 50, 0.5);
+  }
+  .logo .accent { color: #C6F432; }
+  .tagline { margin-top: 6px; color: #9A9CC0; font-size: 0.98rem; font-weight: 600; }
+  .desc { margin-top: 18px; color: #C7C9E8; font-size: 0.95rem; line-height: 1.6; }
+  .buttons { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: block;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 15px 18px;
+    border-radius: 14px;
+    transition: transform 0.08s ease, opacity 0.2s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-ios { background: #C6F432; color: #15162B; }
+  .btn-android { background: #FF3D7F; color: #FFFFFF; }
+  .btn-soon {
+    background: transparent;
+    color: #6E71A0;
+    border: 1.5px dashed #34376A;
+    cursor: default;
+    pointer-events: none;
+  }
+  .note { margin-top: 20px; color: #6E71A0; font-size: 0.8rem; }
+  .redirecting { margin-top: 16px; color: #9A9CC0; font-size: 0.85rem; min-height: 1.2em; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">O-Break <span class="accent">✨</span></div>
+    <div class="tagline">우리의 쉬는시간</div>
+    <div class="desc">여러 미니게임을 한 곳에서.<br />지금 바로 플레이해보세요!</div>
+
+    <div class="buttons" id="buttons"><!-- JS가 채웁니다 --></div>
+
+    <div class="redirecting" id="redirecting"></div>
+    <div class="note">O-Break · 캐주얼 미니게임 모음</div>
+  </div>
+
+<script>
+  // ── 스토어 주소 (services/share.ts 의 상수와 일치시킬 것) ──
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6785892365';
+  var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.hcpark.breaktime';
+
+  // ⚠️ 안드로이드(Google Play) 출시가 끝나면 true 로 바꾸세요.
+  //    false 동안에는 안드로이드 사용자에게 "곧 출시"로 안내하고 리다이렉트하지 않습니다.
+  var ANDROID_LIVE = false;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+
+  var buttons = document.getElementById('buttons');
+  var redirecting = document.getElementById('redirecting');
+
+  function iosBtn() {
+    return '<a class="btn btn-ios" href="' + APP_STORE_URL + '">App Store에서 받기</a>';
+  }
+  function androidBtn() {
+    if (ANDROID_LIVE) {
+      return '<a class="btn btn-android" href="' + PLAY_STORE_URL + '">Google Play에서 받기</a>';
+    }
+    return '<span class="btn btn-soon">Google Play · 곧 출시</span>';
+  }
+
+  if (isIOS) {
+    buttons.innerHTML = iosBtn();
+    redirecting.textContent = 'App Store로 이동 중…';
+    window.location.replace(APP_STORE_URL);
+  } else if (isAndroid) {
+    buttons.innerHTML = androidBtn();
+    if (ANDROID_LIVE) {
+      redirecting.textContent = 'Google Play로 이동 중…';
+      window.location.replace(PLAY_STORE_URL);
+    } else {
+      redirecting.textContent = '안드로이드 버전은 곧 만나요!';
+    }
+  } else {
+    // PC 등 — 두 스토어 모두 안내 (리다이렉트 없음)
+    buttons.innerHTML = iosBtn() + androidBtn();
+  }
+</script>
+</body>
+</html>
